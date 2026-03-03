@@ -4,15 +4,15 @@ import 'package:shoppify/services/auth_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   UserModel? user;
-  bool isLoading = false;
+  bool isLoading = true;
 
   Future<bool> login({required String email, required String password}) async {
-    isLoading = true;
+    isLoading = false;
     notifyListeners();
     user = await AuthService.login(email: email, password: password);
     isLoading = false;
     notifyListeners();
-    return user != null && user?.customerId != -1 ? true : false;
+    return user != null || user?.customerId == 1 ? false : true;
   }
 
   Future<bool> register({
@@ -29,8 +29,8 @@ class AuthProvider extends ChangeNotifier {
       name: name,
       contact: contact,
     );
-    isLoading = false;
-    notifyListeners();
-    return user != null && user?.customerId != -1 ? true : false;
+    isLoading = true;
+
+    return user != null || user?.customerId == 1 ? false : true;
   }
 }

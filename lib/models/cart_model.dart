@@ -2,7 +2,7 @@ class CartItemModel {
   final int id;
   final String name;
   final String image;
-  final double price;
+  final int price;
 
   CartItemModel({
     required this.id,
@@ -14,12 +14,12 @@ class CartItemModel {
 
 class CartModel {
   final List<CartItemModel> cartItems;
-  double totalPrice;
+  int totalPrice;
 
   CartModel({required this.cartItems, this.totalPrice = 0});
 
   factory CartModel.fromJson({required Map<String, dynamic> json}) {
-    List<CartItemModel> tempList = json["products"].map<CartItemModel>((item) {
+    List<CartItemModel> tempList = json["Products"].map<CartItemModel>((item) {
       return CartItemModel(
         id: item["id"],
         name: item["name"],
@@ -30,7 +30,7 @@ class CartModel {
 
     return CartModel(
       cartItems: tempList,
-      totalPrice: json["totalPrice"].toDouble(),
+      totalPrice: json["TotalPrice"].toDouble(),
     );
   }
 }

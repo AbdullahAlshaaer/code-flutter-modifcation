@@ -4,7 +4,7 @@ class ProductModel {
   final String name;
   final String description;
   final String image;
-  final double price;
+  final int price;
 
   ProductModel({
     required this.name,
@@ -22,9 +22,9 @@ class Products {
     final List<ProductModel> tempList = json.map<ProductModel>((product) {
       return ProductModel(
         name: product['name'],
-        price: product['price'],
+        price: product['Price'],
         description: product['description'],
-        image: product['imagePath'],
+        image: product['ImagePath'],
         id: product['id'],
       );
     }).toList();

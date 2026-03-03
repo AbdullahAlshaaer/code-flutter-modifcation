@@ -112,8 +112,8 @@ class SignUp extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             duration: Duration(seconds: 2),
-                            content: Center(child: Text('Signup Successful')),
-                            backgroundColor: Colors.green,
+                            content: Center(child: Text('Invalid email or password')),
+                            backgroundColor: Colors.red,
                           ),
                         );
                         Navigator.pushReplacement(
@@ -123,12 +123,13 @@ class SignUp extends StatelessWidget {
                           ),
                         );
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            duration: Duration(seconds: 2),
-                            content: Center(child: Text('Invalid email or password')),
-                            backgroundColor: Colors.red,
-                          ),
+                    ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                    duration: Duration(seconds: 2),
+                    content: Center(child: Text('Signup Successful')),
+                    backgroundColor: Colors.green,
+                    ),
+
                         );
                       }
                     }

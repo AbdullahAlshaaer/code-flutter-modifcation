@@ -41,7 +41,7 @@ class CartPage extends StatelessWidget {
                   final cartList = value.cartModel?.cartItems;
 
                   if (cartList == null) {
-                    value.getCartById(userId: userId);
+                    value.getCartById();
                     return Center(child: CircularProgressIndicator());
                   } else if (cartList.isEmpty) {
                     return Center(

@@ -14,13 +14,13 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final userId = context.read<AuthProvider>().user?.customerId;
     if(userId == null){
-      return Center(child: Text("Customers must log in first",style: TextStyle(color: Colors.blueGrey,fontWeight: FontWeight.bold,),),);
+      return Center(child: Text("Customers is already logged in ",style: TextStyle(color: Colors.blueGrey,fontWeight: FontWeight.bold,),),);
     }
       else {
       return Scaffold(
         appBar: AppBar(
           title: Text(
-            "Shoppify",
+            "Spify",
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
           ),
 

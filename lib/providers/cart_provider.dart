@@ -6,20 +6,19 @@ class CartProvider extends ChangeNotifier {
   CartModel? cartModel;
   String? message;
 
-  Future<void> getCartById({required int userId}) async {
-    cartModel = await CartService.getCartById(userId: userId);
+  Future<void> getCartById({String? userId}) async {
+    cartModel;
     notifyListeners();
   }
 
-  Future<void> addProductToCart({required int userId, required int productId}) async {
+  Future<void> addProductToCart({String? userId, required int productId}) async {
     message = await CartService.addProductToCart(userId: userId, productId: productId);
     await getCartById(userId: userId);
     notifyListeners();
   }
-
   Future<void> removeProductFromCart({required int userId, required int productId}) async {
-    message = await CartService.removeProductFromCart(userId: userId, productId: productId);
-    await getCartById(userId: userId);
+    message = await CartService.removeProductFromCart(productId: productId);
+    await getCartById();
     notifyListeners();
   }
 }

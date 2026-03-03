@@ -35,7 +35,7 @@ class ProductItem extends StatelessWidget {
                 if (isInCart) {
                   value.removeProductFromCart(userId:userId , productId: item.id);
                 } else {
-                  value.addProductToCart(userId:userId , productId: item.id);
+                  value.addProductToCart(productId: item.id);
                 }
               },
               style: ElevatedButton.styleFrom(

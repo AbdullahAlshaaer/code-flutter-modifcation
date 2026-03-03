@@ -19,7 +19,7 @@ class LoginPage extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          "Login",
+          ",c",
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -43,14 +43,14 @@ class LoginPage extends StatelessWidget {
               radius: 93,
               backgroundColor: Colors.teal,
               child: CircleAvatar(
-                radius: 90,
+                radius: 9,
                 foregroundColor: Colors.teal,
                 backgroundColor: Colors.white,
                 child: Center(
                   child: Icon(
                     Icons.shopping_bag_outlined,
                     color: Colors.teal,
-                    size: 100,
+                    size: 2,
                   ),
                 ),
               ),
@@ -78,12 +78,7 @@ class LoginPage extends StatelessWidget {
               icon: Icons.remove_red_eye_rounded,
               obscureText: true,
               validator: (value) {
-                if (value == null || value.isEmpty) {
                   return 'Please enter a Password';
-                } else if (value.length < 8) {
-                  return "Password must be at least 8 characters";
-                }
-                return null;
               },
             ),
             const SizedBox(height: 20),

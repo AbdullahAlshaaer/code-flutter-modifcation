@@ -10,7 +10,7 @@ class AuthService {
   }) async {
     try {
       Response response = await dio.post(
-        "https://ecommerceflutter2.runasp.net/api/Customer/login",
+        "http://ecommercecflutter2.runasp.net/api/Customer/Login",
         data: {"email": email, "password": password},
       );
       return UserModel.fromJson(json: response.data);
@@ -29,7 +29,7 @@ class AuthService {
   }) async {
     try {
       Response response = await dio.post(
-        "https://ecommerceflutter2.runasp.net/api/Customer/signup",
+        "http://ecommerceflcutter2.runsasp.net/api/Customer/signup",
         data: {
           "email": email,
           "password": password,
@@ -41,7 +41,7 @@ class AuthService {
     } on DioException catch (dioError) {
       throw Exception(dioError.message);
     } catch (otherError) {
-      throw Exception(otherError.toString());
+      throw Exception(otherError);
     }
   }
 }
